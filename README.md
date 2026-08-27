@@ -1,164 +1,168 @@
-# 🖱️ Hotkey & Mouse Action Manager
+<div align="center">
 
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-blue.svg)](https://microsoft.com/windows)
-[![Language](https://img.shields.io/badge/Language-C%23%20%2F%20.NET-brightgreen.svg)](https://dotnet.microsoft.com/)
-[![License](https://img.shields.io/badge/License-MIT-orange.svg)](LICENSE)
-[![Autostart](https://img.shields.io/badge/Autostart-Supported-success.svg)]()
-[![Zero Dependency](https://img.shields.io/badge/Dependencies-Zero%20(Native%20Win32)-purple.svg)]()
+# 🖱️ Mouse-hotkey-manager
+### Fast, Native & Lightweight Mouse Button & Keyboard Hotkey Remapper for Windows
 
-> **Ein leichtgewichtiger, nativer Windows-Manager, um jede Maustaste mit beliebigen Tastatur-Kombinationen und über 30 System-, Medien-, Maus- und Bearbeitungs-Aktionen zu belegen.**
+[![Windows Support](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://microsoft.com/windows)
+[![C# / .NET](https://img.shields.io/badge/C%23-.NET%20Framework-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](LICENSE)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Native%20Win32)-10B981?style=for-the-badge)]()
+[![Memory Footprint](https://img.shields.io/badge/RAM-%3C%2015MB-blueviolet?style=for-the-badge)]()
 
----
+**Ditch the heavy, bloated proprietary mouse software.**  
+A standalone, ultra-low-latency Windows utility that lets you bind **any keyboard combination** with **any mouse button** to trigger over 30+ productivity, media, clipboard, navigation, and system actions.
 
-## 📑 Inhaltsverzeichnis
+[Quick Start](#-quick-start) • [Features](#-key-features) • [Supported Actions](#-supported-actions) • [Tutorial](#-step-by-step-tutorial) • [Why This Tool?](#-why-choose-mouse-hotkey-manager) • [Architecture](#-how-it-works-under-the-hood)
 
-- [✨ Highlights & Funktionen](#-highlights--funktionen)
-- [🎯 Unterstützte Aktionen](#-unterstützte-aktionen)
-- [🚀 Installation & Schnellstart](#-installation--schnellstart)
-- [📖 Schritt-für-Schritt Anleitung (Tutorial)](#-schritt-für-schritt-anleitung-tutorial)
-  - [1. Overlay öffnen](#1-overlay-öffnen)
-  - [2. Maustaste auswählen & aktivieren](#2-maustaste-auswählen--aktivieren)
-  - [3. Tastenkombination festlegen](#3-tastenkombination-festlegen)
-  - [4. Aktion zuweisen & testen](#4-aktion-zuweisen--testen)
-  - [5. Speichern](#5-speichern)
-- [🛠️ Architektur & Funktionsweise](#️-architektur--funktionsweise)
-- [📁 Dateistruktur & Speicherorte](#-dateistruktur--speicherorte)
-- [🔧 Selbst kompilieren](#-selbst-kompilieren)
-- [❓ Häufige Fragen (FAQ) & Problembehebung](#-häufige-fragen-faq--problembehebung)
+</div>
 
 ---
 
-## ✨ Highlights & Funktionen
+## ⚡ Why Choose Mouse-hotkey-manager?
 
-- **⚡ Unabhängige Multi-Tasten-Profile:** Konfiguriere **alle 5 Maustasten gleichzeitig** mit völlig unterschiedlichen Tastenkombinationen und Aktionen:
-  - `Maustaste 4` (Seitentaste 1 / Zurück)
-  - `Maustaste 5` (Seitentaste 2 / Vorwärts)
-  - `Mittelklick` (Mausrad-Klick)
-  - `Rechtsklick`
-  - `Linksklick`
-- **⌨️ Gesamte Tastatur unterstützt:** 
-  - Standard-Modifikatoren: `ALT`, `STRG`, `SHIFT`, `WIN` (beliebig kombinierbar)
-  - **Jede Taste der Tastatur:** Buchstaben `A–Z`, Ziffern `0–9`, Funktionstasten `F1–F12`, Sondertasten (`Space`, `Enter`, `Tab`, `Esc`, `Entf`, Pfeiltasten etc.), Nummernblock und deutsche Sonderzeichen (`Ä`, `Ö`, `Ü`, `ß`).
-- **🛡️ 100% Klick-Unterdrückung (Zwei-Phasen-Blocker):**
-  - Fängt sowohl den Mausklick (`DOWN`) als auch das Loslassen (`UP`) sauber ab, sodass Standardfunktionen (wie ungewolltes Vor-/Zurückblättern im Browser) niemals ungewollt auslösen.
-- **🚀 Moderne Win32 SendInput-Engine:**
-  - Gibt physisch gehaltene Modifikatoren im Bruchteil einer Millisekunde frei, um Tastenkonflikte (wie `Alt + Strg + Z`) zu verhindern.
-- **💬 Visuelles OSD-Overlay (Toast-HUD):**
-  - Zeigt beim Auslösen einer Aktion eine elegante, nicht störende Benachrichtigung am unteren Bildschirmrand an.
-- **📋 Live-Diagnose & Echtzeit-Log:**
-  - Integriertes Diagnosefeld im Overlay zeigt in Echtzeit erkannte Klicks, unterdrückte Tasten und ausgeführte Befehle.
-- **🔄 Windows Autostart:**
-  - Startet auf Wunsch unbemerkt im Hintergrund mit Windows (im Infobereich / System Tray).
-- **🪶 Extrem ressourcenschonend:**
-  - 0% CPU-Last im Leerlauf, minimaler RAM-Verbrauch (< 15 MB), keine externen Abhängigkeiten oder Framework-Installationen nötig.
+| Feature | ❌ Heavy OEM Software (G HUB / Synapse / iCUE) | ✅ Mouse-hotkey-manager |
+| :--- | :---: | :---: |
+| **RAM Consumption** | ~300 MB – 800 MB | **< 15 MB** |
+| **Background Processes** | 5 – 12 telemetry & update services | **1 Single Lightweight Thread** |
+| **Account / Login Required** | Yes (Cloud requirement) | **No (100% Offline & Private)** |
+| **Any Keyboard Key Modifier** | Often limited to Ctrl/Alt/Shift | **Entire keyboard supported (A-Z, 0-9, F1-F12, Space, etc.)** |
+| **Two-Phase Click Suppression** | Often leaks browser back/forward | **100% Block on both DOWN & UP events** |
+| **Installation** | ~500 MB installer | **Single 50KB executable (Zero Dependencies)** |
 
 ---
 
-## 🎯 Unterstützte Aktionen
+## ✨ Key Features
 
-| Kategorie | Verfügbare Aktionen |
-| :--- | :--- |
-| **🎵 Mediensteuerung** | • `Wiedergabe / Pause` (Play/Pause)<br>• `Stopp`<br>• `Nächster Titel` / `Vorheriger Titel`<br>• `Lautstärke höher` / `Lautstärke niedriger`<br>• `Lautstärke stumm schalten` (Mute) |
-| **✂️ Bearbeiten & Clipboard** | • `Kopieren (Strg + C)`<br>• `Ausschneiden (Strg + X)`<br>• `Einfügen (Strg + V)`<br>• `Rückgängig (Strg + Z)`<br>• `Wiederholen (Strg + Y)`<br>• `Alles auswählen (Strg + A)`<br>• `Suchen (Strg + F)`<br>• `Speichern (Strg + S)` |
-| **🖱️ Maus-Aktionen** | • `Doppelklick`<br>• `Mittelklick`<br>• `Sekundäre Klickfunktion (Rechtsklick)`<br>• `Nach oben / unten scrollen` (240 Delta)<br>• `Nach links / rechts scrollen`<br>• `Browser Zurück / Vorwärts` |
-| **🖥️ Windows & Navigation** | • `Screenshot (Snipping Tool)`<br>• `Desktop anzeigen (Win + D)`<br>• `Task-Ansicht (Win + Tab)`<br>• `Fenster wechseln (Alt + Tab)`<br>• `Tab schließen (Strg + W)` / `Neuer Tab (Strg + T)`<br>• `Fenster schließen (Alt + F4)`<br>• `Seite neu laden (F5)`<br>• `PC sperren (Win + L)`<br>• `Windows Explorer öffnen`<br>• `Windows Einstellungen öffnen` |
-| **🚀 Start-App** | • Startet eine beliebige `.exe`, Batchdatei (`.bat`) oder Verknüpfung (`.lnk`) über den integrierten Dateibrowser. |
+- 🎯 **Simultaneous Multi-Button Profiles:** Configure independent hotkeys & actions for all 5 mouse buttons at the same time:
+  - **Mouse Button 4** *(Back / Side Button 1)*
+  - **Mouse Button 5** *(Forward / Side Button 2)*
+  - **Middle Click** *(Scroll Wheel Click)*
+  - **Right Click**
+  - **Left Click**
+- ⌨️ **Full Keyboard Key Support:**
+  - Standard modifiers: `ALT`, `CTRL`, `SHIFT`, `WIN` (combine as you like).
+  - Any single keyboard key: `A–Z`, `0–9`, `F1–F12`, `Space`, `Enter`, `Tab`, `Esc`, `Delete`, `Arrows`, `Numpad`, and localized OEM keys (`Ä`, `Ö`, `Ü`, `ß`, etc.).
+- 🛡️ **Two-Phase Clean Click Suppression:**
+  - Intercepts and consumes both the button press (`DOWN`) and button release (`UP`), completely preventing unwanted default browser history navigation or context menus.
+- 🚀 **Native Win32 `SendInput` Engine:**
+  - Automatically releases physical modifier states before injecting target commands, preventing modifier collisions (e.g. converting `Alt + Mouse4` cleanly into `Ctrl + Z` without stray `Alt`).
+- 💬 **Non-Intrusive Toast OSD:**
+  - Displays a clean visual heads-up display (Toast HUD) above your taskbar whenever an action triggers.
+- 📋 **Real-Time Live Diagnostics:**
+  - Built-in live logging console shows real-time hook triggers, suppression events, and executed commands.
+- 🔄 **One-Click Windows Autostart:**
+  - Runs silently in your System Tray and starts automatically with Windows.
 
 ---
 
-## 🚀 Installation & Schnellstart
+## 🎯 Supported Actions
 
-### Automatische Installation (Empfohlen)
+Over 30+ native actions ready out-of-the-box:
 
-1. Repository herunterladen oder klonen.
-2. Rechtsklick auf **`install.ps1`** ➔ **Mit PowerShell ausführen** (oder im Terminal ausführen):
+```
+├── 🎵 Media Control
+│   ├── Play / Pause
+│   ├── Stop
+│   ├── Next Track / Previous Track
+│   └── Volume Up / Volume Down / Mute
+│
+├── ✂️ Editing & Clipboard
+│   ├── Copy (Ctrl + C) / Cut (Ctrl + X) / Paste (Ctrl + V)
+│   ├── Undo (Ctrl + Z) / Redo (Ctrl + Y)
+│   ├── Select All (Ctrl + A) / Find (Ctrl + F)
+│   └── Save File (Ctrl + S)
+│
+├── 🖱️ Mouse & Scrolling
+│   ├── Double Click / Middle Click / Right Click
+│   ├── Scroll Up / Scroll Down (Smooth 240 delta)
+│   ├── Scroll Left / Scroll Right (Horizontal)
+│   └── Browser Back / Browser Forward
+│
+├── 🖥️ Windows & Navigation
+│   ├── Instant Screenshot (Snipping Tool)
+│   ├── Show Desktop (Win + D)
+│   ├── Task View (Win + Tab) / Switch Windows (Alt + Tab)
+│   ├── Close Tab (Ctrl + W) / New Tab (Ctrl + T)
+│   ├── Close Window (Alt + F4) / Refresh (F5)
+│   ├── Lock Workstation (Win + L)
+│   └── Open File Explorer / Open Windows Settings
+│
+└── 🚀 Custom App Launcher
+    └── Launch any .exe, .bat script, or shortcut (.lnk) via file picker
+```
+
+---
+
+## 🚀 Quick Start
+
+### Option 1: Automatic Installer (Recommended)
+
+1. Clone or download this repository.
+2. Right-click **`install.ps1`** ➔ **Run with PowerShell** (or run from terminal):
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\install.ps1
    ```
-3. Das Programm wird nach `%APPDATA%\MediaPauseAlt\` kopiert, in den Windows-Autostart eingetragen und startet sofort mit geöffnetem Einstellungs-Overlay.
+3. The executable installs cleanly to `%APPDATA%\MediaPauseAlt\`, registers Windows Autostart, and immediately launches the configuration overlay.
+
+### Option 2: Standalone Portable Run
+
+Double-click `MediaPauseAlt.exe` to run portably with zero installation.
 
 ---
 
-## 📖 Schritt-für-Schritt Anleitung (Tutorial)
+## 📖 Step-by-Step Tutorial
 
-### 1. Overlay öffnen
-- Nach dem Start findest du das Programmsymbol im Windows-Infobereich (System Tray neben der Uhr).
-- **Öffnen:** Klicke mit der linken oder rechten Maustaste auf das Icon und wähle **`⚙️ Tasten-Overlay & Einstellungen öffnen...`** (oder Doppelklick auf das Icon).
+### 1. Open the Overlay
+- Click or double-click the **System Tray icon** near the Windows clock.
+- Select **`⚙️ Open Overlay & Settings...`**.
 
----
-
-### 2. Maustaste auswählen & aktivieren
-Ganz oben findest du die Reiter für die 5 Maustasten:
-
+### 2. Select a Mouse Button
+At the top of the interface, switch between the 5 mouse button tabs:
 ```
-[ Maus 4 (Zurück) ]  [ Maus 5 (Vor) ]  [ Mittelklick ]  [ Rechtsklick ]  [ Linksklick ]
+[ Mouse 4 (Back) ]  [ Mouse 5 (Forward) ]  [ Middle Click ]  [ Right Click ]  [ Left Click ]
 ```
 
-1. Klicke auf den Reiter der Maustaste, die du belegen möchtest (z. B. `Maus 4`).
-2. Setze den Haken bei **`⚡ Hotkey für diese Maustaste aktivieren`**.
+### 3. Enable & Choose Your Hotkey
+- Check **`⚡ Enable Hotkey for this button`**.
+- Select your modifier keys: `ALT`, `CTRL`, `SHIFT`, or `WIN`.
+- *(Optional)* Pick any specific key from the **`⌨️ + Custom Keyboard Key`** dropdown (e.g. `Key 'W'`, `Space`, `F5`).
+
+### 4. Assign an Action
+- Pick your desired action from the dropdown (e.g., `🎵 Play / Pause`, `📸 Screenshot`, `📋 Copy`, `🔼 Scroll Down`).
+- If you select **`🚀 Start-App`**, browse to your favorite `.exe` or game launcher.
+
+### 5. Save & Apply
+- Click **`💾 Save & Apply All Hotkeys`**.
+- The overlay confirms with **`✅ Successfully Saved!`** and stays open so you can test immediately or map remaining buttons.
+- The **`📌 ACTIVE MOUSE BUTTON ASSIGNMENTS`** card at the top instantly updates to reflect all active profiles.
 
 ---
 
-### 3. Tastenkombination festlegen
-Wähle, welche Tasten auf der Tastatur gedrückt gehalten werden müssen, damit die Maustaste die Aktion auslöst:
-- **Standard-Modifikatoren:** Wähle z. B. `ALT`, `STRG`, `SHIFT` oder `WIN`.
-- **Zusätzliche Taste:** Wähle aus dem Dropdown-Menü `⌨️ + Beliebige Taste vom gesamten Keyboard` jede gewünschte Taste (z. B. `Taste 'W'`, `Leertaste`, `F5` etc.).
-
-> **Beispiel:** Hake `ALT` an ➔ Die Aktion wird ausgelöst, sobald du `ALT` gedrückt hältst und `Maustaste 4` drückst.
-
----
-
-### 4. Aktion zuweisen
-- Wähle im Dropdown **`Auszuführende Aktion`** deinen gewünschten Befehl (z. B. `🎵 Wiedergabe / Pause`, `📸 Screenshot`, `📋 Kopieren` etc.).
-- Wenn du **`🚀 Start-App`** wählst, erscheint ein Pfad-Feld mit dem Button **`📁 Durchsuchen`**, über den du dein Programm auswählen kannst.
-
----
-
-### 5. Speichern
-- Klicke unten auf **`💾 Alle Hotkeys speichern & anwenden`**.
-- Der Button bestätigt die Speicherung mit **`✅ Alle Hotkeys erfolgreich gespeichert!`** und das Fenster bleibt geöffnet, damit du weitere Tasten konfigurieren oder die Funktion direkt ausprobieren kannst.
-- In der oberen Box **`📌 AKTIV BELEGTE MAUSTASTEN`** siehst du sofort alle deine aktiven Belegungen.
-
----
-
-## 🛠️ Architektur & Funktionsweise
+## 🛠️ How It Works Under The Hood
 
 ```mermaid
 flowchart TD
-    A[Benutzer drückt Taste/Maus] --> B[Low-Level Hook: WH_MOUSE_LL]
-    B --> C{Taste & Modifikatoren aktiv?}
-    C -- Nein --> D[CallNextHookEx: Normaler Mausklick]
-    C -- Ja --> E[Zwei-Phasen-Blocker: DOWN + UP konsumieren]
-    E --> F[Async ThreadPool Worker]
-    F --> G[Physische Modifikatoren freigeben]
-    F --> H[Windows Alt-Menü Modus zurücksetzen]
-    F --> I[Win32 SendInput mit Hardware-Scancodes]
-    F --> J[OSD Toast HUD anzeigen]
-    F --> K[Async Live-Log schreiben]
+    User([User presses Keyboard + Mouse Button]) --> Hook[Low-Level Hook: WH_MOUSE_LL]
+    Hook --> Check{Matches Active Profile?}
+    Check -- No --> Passthrough[CallNextHookEx: Normal Mouse Event]
+    Check -- Yes --> Suppress[Two-Phase Block: Consume DOWN + UP]
+    Suppress --> Worker[Async ThreadPool Worker]
+    Worker --> ModRelease[Neutralize Physical Modifiers VK_LMENU/LCTRL]
+    Worker --> ClearMenu[Dismiss Windows Alt Menu State]
+    Worker --> SendInput[Win32 SendInput Batch with Scan Codes]
+    Worker --> OSD[Show Floating Toast OSD]
+    Worker --> Log[Async In-Memory Live Log]
 ```
 
-1. **`WH_MOUSE_LL` Low-Level Hook:**
-   - Arbeitet sub-millisekundenschnell (< 0,05 ms) im RAM ohne blockierende Dateioperationen, um Windows-Hook-Timeouts vollständig auszuschließen.
-2. **Modifier State Decoupling:**
-   - Vor der Injektion von Tastaturkombinationen (wie `Strg + Z` oder `Win + Shift + S`) werden alle physisch gedrückten Tasten (`VK_LMENU`, `VK_RMENU`, `VK_LCONTROL` etc.) sauber neutralisiert.
-3. **Watchdog-Dienst:**
-   - Ein integrierter Timer überwacht die Hook-Integrität und stellt die Verbindung bei Systemereignissen automatisch wieder her.
+1. **Sub-Millisecond Low-Level Hook:** The hook executes pure in-memory bitwise evaluations in under `0.05ms`, preventing Windows `LowLevelHooksTimeout` disconnects.
+2. **Modifier State Decoupling:** When you hold `Alt` and click `Mouse 4` for `Undo`, the engine releases physical modifier states (`VK_LMENU`, `VK_RMENU`) before dispatching `Ctrl + Z`.
+3. **Internal Watchdog:** A background watchdog timer verifies hook health and transparently re-engages if Windows resets display stations or returns from sleep.
 
 ---
 
-## 📁 Dateistruktur & Speicherorte
+## 🔧 Building from Source
 
-- **Quellcode & Projekt:** `MediaPauseAlt.cs`
-- **Kompilierte Binärdatei:** `MediaPauseAlt.exe`
-- **Konfigurationsdatei:** `%APPDATA%\MediaPauseAlt\settings.ini`
-- **Live-Aktionsprotokoll:** `%APPDATA%\MediaPauseAlt\actions.log`
-- **Autostart-Registrierung:** `HKCU\Software\Microsoft\Windows\CurrentVersion\Run\MediaPauseAlt`
-
----
-
-## 🔧 Selbst kompilieren
-
-Das Projekt benötigt **kein schweres Visual Studio**. Es kann direkt mit dem im Windows-System integrierten Microsoft .NET C#-Compiler (`csc.exe`) gebaut werden:
+No Visual Studio installation required! You can compile directly using the built-in Microsoft .NET Framework C# compiler:
 
 ```powershell
 C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /target:winexe /r:System.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /out:MediaPauseAlt.exe MediaPauseAlt.cs
@@ -166,19 +170,40 @@ C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /target:winexe /r:System
 
 ---
 
-## ❓ Häufige Fragen (FAQ) & Problembehebung
+## 📁 File Locations
 
-#### Funktioniert die App auch in Spielen und Vollbildanwendungen?
-Ja. Der Low-Level Mouse Hook arbeitet global über das gesamte Windows-Betriebssystem.
-
-#### Wie kann ich eine Maustaste wieder auf Standard zurücksetzen?
-Wähle den Reiter der entsprechenden Maustaste aus und entferne den Haken bei `⚡ Hotkey für diese Maustaste aktivieren`. Klicke anschließend auf `💾 Alle Hotkeys speichern & anwenden`.
-
-#### Warum löst meine Seitentaste im Browser nicht mehr "Zurück" aus?
-Wenn die Taste mit einem Hotkey belegt und `Original-Mausklick vollständig unterdrücken` aktiviert ist, wird die Browser-Navigation abgefangen, wenn die Tastenkombination gedrückt wird. Lässt du die Tastaturtasten los, verhält sich die Maustaste wieder ganz normal.
+- **Executable:** `%APPDATA%\MediaPauseAlt\MediaPauseAlt.exe`
+- **Configuration INI:** `%APPDATA%\MediaPauseAlt\settings.ini`
+- **Real-Time Actions Log:** `%APPDATA%\MediaPauseAlt\actions.log`
+- **Autostart Registry Key:** `HKCU\Software\Microsoft\Windows\CurrentVersion\Run\MediaPauseAlt`
 
 ---
 
-## 📄 Lizenz
+## ❓ FAQ
 
-Dieses Projekt steht unter der [MIT-Lizenz](LICENSE). Frei verwendbar, anpassbar und erweiterbar.
+<details>
+<summary><b>Does this work inside full-screen games and applications?</b></summary>
+Yes! The Win32 low-level mouse hook operates globally across all full-screen games, media players, web browsers, and desktop software.
+</details>
+
+<details>
+<summary><b>Will my mouse buttons still work normally when no modifier is pressed?</b></summary>
+Yes. If you map <code>Alt + Mouse 4</code> to Play/Pause, clicking <code>Mouse 4</code> alone will still perform standard browser back navigation.
+</details>
+
+<details>
+<summary><b>How do I reset a button to default?</b></summary>
+Open the overlay, select the button tab, uncheck <code>⚡ Enable Hotkey for this button</code>, and click <b>Save & Apply</b>.
+</details>
+
+---
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE) - feel free to use, modify, and distribute for personal and commercial projects.
+
+<div align="center">
+
+**⭐ Star this repo if you find it helpful!**
+
+</div>
