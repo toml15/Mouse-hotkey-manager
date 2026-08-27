@@ -1,0 +1,17 @@
+# Build and runtime outputs
+*.log
+*.tmp
+settings.ini
+debug.log
+actions.log
+debug_trace.log
+
+# Visual Studio & IDE files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Compiled binaries (optional, can be built via csc or install.ps1)
+*.pdb
