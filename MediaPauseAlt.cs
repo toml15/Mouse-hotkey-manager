@@ -24,8 +24,8 @@ namespace MediaPauseAlt
                 mutex = new Mutex(true, "MediaPauseAlt_SingleInstance_Mutex_9988", out createdNew);
                 if (!createdNew)
                 {
-                    MessageBox.Show("MediaPauseAlt läuft bereits in der Taskleiste!\nKlicke mit der rechten Maustaste auf das Symbol neben der Uhrzeit, um das Overlay zu öffnen.", 
-                                    "MediaPauseAlt", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("Hotkey & Mouse Manager is already running in the System Tray!\nRight-click the icon near the clock to open settings.", 
+                                    "Hotkey & Mouse Action Manager", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
                 }
 
@@ -44,7 +44,7 @@ namespace MediaPauseAlt
                     File.WriteAllText(Path.Combine(dir, "debug.log"), ex.ToString());
                 }
                 catch { }
-                MessageBox.Show("Fehler beim Starten: " + ex.Message, "MediaPauseAlt Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Startup Error: " + ex.Message, "Hotkey & Mouse Manager Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
     }
@@ -166,7 +166,7 @@ namespace MediaPauseAlt
         public bool RequireShift = false;
         public bool RequireWin = false;
         public int CustomKeyVk = 0;
-        public string CustomKeyName = "Keine";
+        public string CustomKeyName = "None";
         public string Action = "PlayPause";
         public string CustomAppPath = "";
         public bool SuppressClick = true;
@@ -191,24 +191,24 @@ namespace MediaPauseAlt
 
         public string GetButtonDisplayName()
         {
-            if (ButtonId == "XButton1") return "Maustaste 4 (Zurück)";
-            if (ButtonId == "XButton2") return "Maustaste 5 (Vorwärts)";
-            if (ButtonId == "Middle") return "Mittelklick (Mausrad)";
-            if (ButtonId == "Right") return "Rechtsklick";
-            if (ButtonId == "Left") return "Linksklick";
+            if (ButtonId == "XButton1") return "Mouse Button 4 (Back)";
+            if (ButtonId == "XButton2") return "Mouse Button 5 (Forward)";
+            if (ButtonId == "Middle") return "Middle Click (Wheel)";
+            if (ButtonId == "Right") return "Right Click";
+            if (ButtonId == "Left") return "Left Click";
             return ButtonId;
         }
 
         public string GetComboText()
         {
-            if (!Enabled) return "(Deaktiviert)";
+            if (!Enabled) return "(Disabled)";
 
             string mods = "";
-            if (RequireCtrl) mods += "Strg + ";
+            if (RequireCtrl) mods += "Ctrl + ";
             if (RequireAlt) mods += "Alt + ";
             if (RequireShift) mods += "Shift + ";
             if (RequireWin) mods += "Win + ";
-            if (CustomKeyVk > 0 && !string.IsNullOrEmpty(CustomKeyName) && CustomKeyName != "Keine")
+            if (CustomKeyVk > 0 && !string.IsNullOrEmpty(CustomKeyName) && CustomKeyName != "None" && CustomKeyName != "Keine")
             {
                 mods += CustomKeyName + " + ";
             }
@@ -219,54 +219,54 @@ namespace MediaPauseAlt
 
         public string GetActionText()
         {
-            if (!Enabled) return "Deaktiviert";
+            if (!Enabled) return "Disabled";
             switch (Action)
             {
-                // Medien
-                case "PlayPause": return "⏯ Wiedergabe / Pause";
-                case "Stop": return "⏹ Stopp";
-                case "NextTrack": return "⏭ Nächster Titel";
-                case "PrevTrack": return "⏮ Vorheriger Titel";
-                case "VolUp": return "🔊 Lautstärke höher";
-                case "VolDown": return "🔉 Lautstärke niedriger";
-                case "Mute": return "🔇 Stummschalten";
+                // Media
+                case "PlayPause": return "⏯ Play / Pause";
+                case "Stop": return "⏹ Stop";
+                case "NextTrack": return "⏭ Next Track";
+                case "PrevTrack": return "⏮ Previous Track";
+                case "VolUp": return "🔊 Volume Up";
+                case "VolDown": return "🔉 Volume Down";
+                case "Mute": return "🔇 Mute Volume";
 
-                // Maus
-                case "DoubleClick": return "🖱️ Doppelklick";
-                case "MiddleClick": return "🖱️ Mittelklick";
-                case "RightClick": return "🖱️ Rechtsklick";
-                case "ScrollUp": return "🔼 Nach oben scrollen";
-                case "ScrollDown": return "🔽 Nach unten scrollen";
-                case "ScrollLeft": return "◀️ Nach links scrollen";
-                case "ScrollRight": return "▶️ Nach rechts scrollen";
-                case "BrowserBack": return "🔙 Zurück (Browser)";
-                case "BrowserForward": return "🔜 Vorwärts (Browser)";
+                // Mouse
+                case "DoubleClick": return "🖱️ Double Click";
+                case "MiddleClick": return "🖱️ Middle Click";
+                case "RightClick": return "🖱️ Right Click (Secondary)";
+                case "ScrollUp": return "🔼 Scroll Up";
+                case "ScrollDown": return "🔽 Scroll Down";
+                case "ScrollLeft": return "◀️ Scroll Left";
+                case "ScrollRight": return "▶️ Scroll Right";
+                case "BrowserBack": return "🔙 Browser Back";
+                case "BrowserForward": return "🔜 Browser Forward";
 
-                // Bearbeitung
-                case "Copy": return "📋 Kopieren (Strg + C)";
-                case "Cut": return "✂️ Ausschneiden (Strg + X)";
-                case "Paste": return "📥 Einfügen (Strg + V)";
-                case "Undo": return "↩️ Rückgängig (Strg + Z)";
-                case "Redo": return "↪️ Wiederholen (Strg + Y)";
-                case "SelectAll": return "🔤 Alles auswählen (Strg + A)";
-                case "Find": return "🔍 Suchen (Strg + F)";
-                case "Save": return "💾 Speichern (Strg + S)";
+                // Editing & Clipboard
+                case "Copy": return "📋 Copy (Ctrl + C)";
+                case "Cut": return "✂️ Cut (Ctrl + X)";
+                case "Paste": return "📥 Paste (Ctrl + V)";
+                case "Undo": return "↩️ Undo (Ctrl + Z)";
+                case "Redo": return "↪️ Redo (Ctrl + Y)";
+                case "SelectAll": return "🔤 Select All (Ctrl + A)";
+                case "Find": return "🔍 Find (Ctrl + F)";
+                case "Save": return "💾 Save File (Ctrl + S)";
 
-                // Windows
-                case "Screenshot": return "📸 Screenshot (Snipping Tool)";
-                case "Desktop": return "🪟 Desktop anzeigen (Win + D)";
-                case "TaskView": return "📑 Task-Ansicht (Win + Tab)";
-                case "AltTab": return "🔄 Fenster wechseln (Alt + Tab)";
-                case "CloseTab": return "❌ Tab schließen (Strg + W)";
-                case "CloseWindow": return "🛑 Fenster schließen (Alt + F4)";
-                case "NewTab": return "➕ Neuer Tab (Strg + T)";
-                case "Refresh": return "🔄 Seite neu laden (F5)";
-                case "LockPC": return "🔒 PC sperren (Win + L)";
-                case "Explorer": return "📁 Explorer öffnen";
-                case "Settings": return "⚙️ Windows Einstellungen";
-                case "StartApp": return "🚀 App starten";
+                // Windows & System
+                case "Screenshot": return "📸 Take Screenshot (Snipping Tool)";
+                case "Desktop": return "🪟 Show Desktop (Win + D)";
+                case "TaskView": return "📑 Task View (Win + Tab)";
+                case "AltTab": return "🔄 Switch Window (Alt + Tab)";
+                case "CloseTab": return "❌ Close Tab (Ctrl + W)";
+                case "CloseWindow": return "🛑 Close Window (Alt + F4)";
+                case "NewTab": return "➕ New Tab (Ctrl + T)";
+                case "Refresh": return "🔄 Refresh Page (F5)";
+                case "LockPC": return "🔒 Lock PC (Win + L)";
+                case "Explorer": return "📁 Open File Explorer";
+                case "Settings": return "⚙️ Open Windows Settings";
+                case "StartApp": return "🚀 Launch Application";
 
-                default: return "⏯ Wiedergabe / Pause";
+                default: return "⏯ Play / Pause";
             }
         }
     }
@@ -442,7 +442,7 @@ namespace MediaPauseAlt
                     active.Add(Profiles[k].GetComboText() + " ➔ " + Profiles[k].GetActionText());
                 }
             }
-            if (active.Count == 0) return "Keine Hotkeys aktiv";
+            if (active.Count == 0) return "No active hotkeys";
             return string.Join(" | ", active.ToArray());
         }
     }
@@ -478,28 +478,28 @@ namespace MediaPauseAlt
             mouseProc = HookCallback;
             SetHook();
 
-            Logger.Log("=== Hotkey & Mouse Manager initialisiert ===");
-            Logger.Log("Aktive Profile: " + settings.GetActiveProfilesCount() + " aktiv (" + settings.GetOverviewSummary() + ")");
+            Logger.Log("=== Hotkey & Mouse Manager Initialized ===");
+            Logger.Log("Active Profiles (" + settings.GetActiveProfilesCount() + "): " + settings.GetOverviewSummary());
 
             // Build Tray Menu
             trayMenu = new ContextMenuStrip();
             trayMenu.Font = new Font("Segoe UI", 9F);
 
-            statusMenuItem = new ToolStripMenuItem("Hotkey & Mouse Manager (" + settings.GetActiveProfilesCount() + " aktiv)") { Enabled = false };
+            statusMenuItem = new ToolStripMenuItem("Hotkey & Mouse Manager (" + settings.GetActiveProfilesCount() + " active)") { Enabled = false };
             trayMenu.Items.Add(statusMenuItem);
             trayMenu.Items.Add(new ToolStripSeparator());
 
-            overlayMenuItem = new ToolStripMenuItem("⚙️ Tasten-Overlay & Profile öffnen...", null, (s, e) => ShowOverlay());
+            overlayMenuItem = new ToolStripMenuItem("⚙️ Open Overlay & Settings...", null, (s, e) => ShowOverlay());
             overlayMenuItem.Font = new Font(trayMenu.Font, FontStyle.Bold);
             trayMenu.Items.Add(overlayMenuItem);
 
-            enableMenuItem = new ToolStripMenuItem("Aktiviert", null, OnToggleEnable) { Checked = true };
+            enableMenuItem = new ToolStripMenuItem("Enabled", null, OnToggleEnable) { Checked = true };
             trayMenu.Items.Add(enableMenuItem);
 
-            osdMenuItem = new ToolStripMenuItem("Visuelles OSD-Overlay (Toast)", null, OnToggleOsd) { Checked = settings.ShowOsd };
+            osdMenuItem = new ToolStripMenuItem("Visual Toast HUD (OSD)", null, OnToggleOsd) { Checked = settings.ShowOsd };
             trayMenu.Items.Add(osdMenuItem);
 
-            autostartMenuItem = new ToolStripMenuItem("Mit Windows starten (Autostart)", null, OnToggleAutostart);
+            autostartMenuItem = new ToolStripMenuItem("Start with Windows (Autostart)", null, OnToggleAutostart);
             autostartMenuItem.Checked = IsAutostartEnabled();
             trayMenu.Items.Add(autostartMenuItem);
 
@@ -510,7 +510,7 @@ namespace MediaPauseAlt
             }
 
             trayMenu.Items.Add(new ToolStripSeparator());
-            trayMenu.Items.Add(new ToolStripMenuItem("Beenden", null, OnExit));
+            trayMenu.Items.Add(new ToolStripMenuItem("Exit", null, OnExit));
 
             // Create Tray Icon
             Icon icon = CreateTrayIcon();
@@ -518,7 +518,7 @@ namespace MediaPauseAlt
             {
                 Icon = icon,
                 ContextMenuStrip = trayMenu,
-                Text = "Hotkey & Mouse Manager (" + settings.GetActiveProfilesCount() + " aktiv)",
+                Text = "Hotkey & Mouse Manager (" + settings.GetActiveProfilesCount() + " active)",
                 Visible = true
             };
 
@@ -545,8 +545,8 @@ namespace MediaPauseAlt
             }
             else
             {
-                trayIcon.ShowBalloonTip(3000, "Hotkey & Mouse Manager Aktiv", 
-                    settings.GetActiveProfilesCount() + " Maustasten-Hotkeys aktiv.\nKlicke auf das Symbol für die Einstellungen.", ToolTipIcon.Info);
+                trayIcon.ShowBalloonTip(3000, "Hotkey & Mouse Manager Active", 
+                    settings.GetActiveProfilesCount() + " mouse hotkeys active.\nClick the icon to open settings.", ToolTipIcon.Info);
             }
         }
 
@@ -570,10 +570,10 @@ namespace MediaPauseAlt
             // Refresh hook immediately on save so it stays 100% responsive
             RefreshHook();
 
-            Logger.Log("⚙️ Profile gespeichert (" + settings.GetActiveProfilesCount() + " aktiv): " + settings.GetOverviewSummary());
+            Logger.Log("⚙️ Profiles Saved (" + settings.GetActiveProfilesCount() + " active): " + settings.GetOverviewSummary());
 
-            statusMenuItem.Text = "Hotkey & Mouse Manager (" + settings.GetActiveProfilesCount() + " aktiv)";
-            trayIcon.Text = "Hotkey & Mouse Manager (" + settings.GetActiveProfilesCount() + " aktiv)";
+            statusMenuItem.Text = "Hotkey & Mouse Manager (" + settings.GetActiveProfilesCount() + " active)";
+            trayIcon.Text = "Hotkey & Mouse Manager (" + settings.GetActiveProfilesCount() + " active)";
             osdMenuItem.Checked = settings.ShowOsd;
 
             if (autostartMenuItem.Checked != settings.Autostart)
@@ -617,7 +617,7 @@ namespace MediaPauseAlt
             }
             catch (Exception ex)
             {
-                Logger.Log("[HOOK-FEHLER] " + ex.Message);
+                Logger.Log("[HOOK-ERROR] " + ex.Message);
             }
         }
 
@@ -650,31 +650,31 @@ namespace MediaPauseAlt
                     if (msg == WinApi.WM_XBUTTONUP && xbutton == 1 && suppressXButton1Up)
                     {
                         suppressXButton1Up = false;
-                        Logger.Log("[HOOK] Standard-Mausfunktion für Maustaste 4 (UP) blockiert.");
+                        Logger.Log("[HOOK] Default action for Mouse Button 4 (UP) blocked.");
                         return (IntPtr)1; // Consume UP
                     }
                     if (msg == WinApi.WM_XBUTTONUP && xbutton == 2 && suppressXButton2Up)
                     {
                         suppressXButton2Up = false;
-                        Logger.Log("[HOOK] Standard-Mausfunktion für Maustaste 5 (UP) blockiert.");
+                        Logger.Log("[HOOK] Default action for Mouse Button 5 (UP) blocked.");
                         return (IntPtr)1; // Consume UP
                     }
                     if (msg == WinApi.WM_LBUTTONUP && suppressLeftUp)
                     {
                         suppressLeftUp = false;
-                        Logger.Log("[HOOK] Standard-Mausfunktion für Linksklick (UP) blockiert.");
+                        Logger.Log("[HOOK] Default action for Left Click (UP) blocked.");
                         return (IntPtr)1; // Consume UP
                     }
                     if (msg == WinApi.WM_MBUTTONUP && suppressMiddleUp)
                     {
                         suppressMiddleUp = false;
-                        Logger.Log("[HOOK] Standard-Mausfunktion für Mittelklick (UP) blockiert.");
+                        Logger.Log("[HOOK] Default action for Middle Click (UP) blocked.");
                         return (IntPtr)1; // Consume UP
                     }
                     if (msg == WinApi.WM_RBUTTONUP && suppressRightUp)
                     {
                         suppressRightUp = false;
-                        Logger.Log("[HOOK] Standard-Mausfunktion für Rechtsklick (UP) blockiert.");
+                        Logger.Log("[HOOK] Default action for Right Click (UP) blocked.");
                         return (IntPtr)1; // Consume UP
                     }
 
@@ -732,7 +732,7 @@ namespace MediaPauseAlt
                                     else if (buttonKey == "Left") suppressLeftUp = true;
                                 }
 
-                                Logger.Log(string.Format("[TRIGGER] {0} erkannt! Aktion: {1}", 
+                                Logger.Log(string.Format("[TRIGGER] {0} detected! Action: {1}", 
                                     profile.GetComboText(), profile.GetActionText()));
 
                                 // Execute action asynchronously on ThreadPool
@@ -746,7 +746,7 @@ namespace MediaPauseAlt
 
                                 if (profile.SuppressClick)
                                 {
-                                    Logger.Log("[HOOK] Standard-Mausfunktion für " + profile.GetButtonDisplayName() + " (DOWN) blockiert.");
+                                    Logger.Log("[HOOK] Default click for " + profile.GetButtonDisplayName() + " (DOWN) blocked.");
                                     return (IntPtr)1; // Eat DOWN event
                                 }
                             }
@@ -762,8 +762,8 @@ namespace MediaPauseAlt
         {
             isEnabled = !isEnabled;
             enableMenuItem.Checked = isEnabled;
-            trayIcon.Text = isEnabled ? "Hotkey & Mouse Manager (" + settings.GetActiveProfilesCount() + " aktiv)" : "Hotkey & Mouse Manager - Deaktiviert";
-            Logger.Log("Status geändert: " + (isEnabled ? "Aktiviert" : "Deaktiviert"));
+            trayIcon.Text = isEnabled ? "Hotkey & Mouse Manager (" + settings.GetActiveProfilesCount() + " active)" : "Hotkey & Mouse Manager - Disabled";
+            Logger.Log("Status changed: " + (isEnabled ? "Enabled" : "Disabled"));
         }
 
         private void OnToggleOsd(object sender, EventArgs e)
@@ -771,7 +771,7 @@ namespace MediaPauseAlt
             settings.ShowOsd = !settings.ShowOsd;
             settings.Save();
             osdMenuItem.Checked = settings.ShowOsd;
-            Logger.Log("OSD-Overlay: " + (settings.ShowOsd ? "Ein" : "Aus"));
+            Logger.Log("OSD Toast HUD: " + (settings.ShowOsd ? "On" : "Off"));
         }
 
         private void OnToggleAutostart(object sender, EventArgs e)
@@ -817,7 +817,7 @@ namespace MediaPauseAlt
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Fehler beim Ändern des Autostarts: " + ex.Message, "Fehler", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Autostart configuration error: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -861,11 +861,11 @@ namespace MediaPauseAlt
                     // 3. Perform the target action via SendInput / Shell / Process
                     ExecuteDirect(action, customAppPath);
 
-                    Logger.Log("[AKTION] '" + action + "' erfolgreich ausgeführt!");
+                    Logger.Log("[ACTION] '" + action + "' successfully executed!");
                 }
                 catch (Exception ex)
                 {
-                    Logger.Log("[FEHLER] Bei Ausführung von " + action + ": " + ex.Message);
+                    Logger.Log("[ERROR] Failed to execute " + action + ": " + ex.Message);
                 }
             });
         }
@@ -911,7 +911,7 @@ namespace MediaPauseAlt
         {
             switch (action)
             {
-                // --- Medien ---
+                // --- Media ---
                 case "PlayPause":
                     SendKey(WinApi.VK_MEDIA_PLAY_PAUSE, true);
                     break;
@@ -934,7 +934,7 @@ namespace MediaPauseAlt
                     SendKey(WinApi.VK_VOLUME_MUTE, true);
                     break;
 
-                // --- Bearbeitung & Befehle ---
+                // --- Editing & Commands ---
                 case "Copy":
                     SendCombo(WinApi.VK_CONTROL, 0x43); // Ctrl + C
                     break;
@@ -960,7 +960,7 @@ namespace MediaPauseAlt
                     SendCombo(WinApi.VK_CONTROL, 0x53); // Ctrl + S
                     break;
 
-                // --- Tabs & Fenster ---
+                // --- Tabs & Windows ---
                 case "CloseTab":
                     SendCombo(WinApi.VK_CONTROL, 0x57); // Ctrl + W
                     break;
@@ -1010,7 +1010,7 @@ namespace MediaPauseAlt
                     Process.Start(new ProcessStartInfo("ms-settings:") { UseShellExecute = true });
                     break;
 
-                // --- Maus-Aktionen ---
+                // --- Mouse Actions ---
                 case "DoubleClick":
                     SendMouseClick(WinApi.MOUSEEVENTF_LEFTDOWN, WinApi.MOUSEEVENTF_LEFTUP, 2);
                     break;
@@ -1033,7 +1033,7 @@ namespace MediaPauseAlt
                     SendMouseWheel(240, true);
                     break;
 
-                // --- Start-App ---
+                // --- Launch App ---
                 case "StartApp":
                     if (!string.IsNullOrEmpty(customAppPath) && File.Exists(customAppPath))
                     {
@@ -1293,7 +1293,7 @@ namespace MediaPauseAlt
             Panel pnlTabs = CreateCardPanel(14, currentY, 532, 66, Color.FromArgb(30, 30, 46));
             Label lblTabsHeader = new Label()
             {
-                Text = "WÄHLE DIE ZU BELEGENDE MAUSTASTE AUS:",
+                Text = "SELECT MOUSE BUTTON TO CONFIGURE:",
                 Font = new Font("Segoe UI", 7.5F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(148, 163, 184),
                 Location = new Point(10, 6),
@@ -1302,7 +1302,7 @@ namespace MediaPauseAlt
             pnlTabs.Controls.Add(lblTabsHeader);
 
             string[] btnIds = new string[] { "XButton1", "XButton2", "Middle", "Right", "Left" };
-            string[] btnLabels = new string[] { "Maus 4 (Zurück)", "Maus 5 (Vor)", "Mittelklick", "Rechtsklick", "Linksklick" };
+            string[] btnLabels = new string[] { "Mouse 4 (Back)", "Mouse 5 (Fwd)", "Middle Click", "Right Click", "Left Click" };
             for (int i = 0; i < btnIds.Length; i++)
             {
                 string bid = btnIds[i];
@@ -1330,7 +1330,7 @@ namespace MediaPauseAlt
             Panel pnlOverview = CreateCardPanel(14, currentY, 532, 80, Color.FromArgb(28, 28, 42));
             Label lblOvTitle = new Label()
             {
-                Text = "📌 AKTIV BELEGTE MAUSTASTEN:",
+                Text = "📌 ACTIVE MOUSE BUTTON ASSIGNMENTS:",
                 Font = new Font("Segoe UI", 7.5F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(147, 197, 253),
                 Location = new Point(10, 6),
@@ -1357,7 +1357,7 @@ namespace MediaPauseAlt
             // Enable Checkbox for selected button
             chkEnableButton = new CheckBox()
             {
-                Text = "⚡ Hotkey für diese Maustaste aktivieren",
+                Text = "⚡ Enable Hotkey for this Mouse Button",
                 Location = new Point(14, 8),
                 AutoSize = true,
                 Font = new Font("Segoe UI", 9.5F, FontStyle.Bold),
@@ -1375,7 +1375,7 @@ namespace MediaPauseAlt
             // Preview Badge
             lblPreviewBadge = new Label()
             {
-                Text = "[ Maustaste 4 ]: [ ALT ] + [ Maustaste 4 ] ➔ ⏯ Wiedergabe / Pause",
+                Text = "[ Mouse Button 4 ]: [ ALT ] + [ Mouse Button 4 ] ➔ ⏯ Play / Pause",
                 Font = new Font("Segoe UI", 10F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(147, 197, 253),
                 Location = new Point(14, 34),
@@ -1386,7 +1386,7 @@ namespace MediaPauseAlt
             // Modifiers Label
             Label lblModTitle = new Label()
             {
-                Text = "Tastatur-Tasten (gedrückt halten):",
+                Text = "Keyboard Modifiers (Hold down):",
                 Font = new Font("Segoe UI", 8.5F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(200, 200, 230),
                 Location = new Point(14, 62),
@@ -1395,7 +1395,7 @@ namespace MediaPauseAlt
             pnlProfile.Controls.Add(lblModTitle);
 
             chkAlt = CreateStyledCheckBox("ALT", 18, 82, true);
-            chkCtrl = CreateStyledCheckBox("STRG", 120, 82, false);
+            chkCtrl = CreateStyledCheckBox("CTRL", 120, 82, false);
             chkShift = CreateStyledCheckBox("SHIFT", 220, 82, false);
             chkWin = CreateStyledCheckBox("WIN", 330, 82, false);
 
@@ -1419,7 +1419,7 @@ namespace MediaPauseAlt
             // Custom Key Selector
             Label lblCustomKey = new Label()
             {
-                Text = "⌨️ + Beliebige Taste vom gesamten Keyboard:",
+                Text = "⌨️ + Optional Custom Keyboard Key:",
                 Font = new Font("Segoe UI", 8.5F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(200, 200, 230),
                 Location = new Point(14, 110),
@@ -1450,7 +1450,7 @@ namespace MediaPauseAlt
             // Action Selector
             Label lblActTitle = new Label()
             {
-                Text = "Auszuführende Aktion:",
+                Text = "Target Action:",
                 Font = new Font("Segoe UI", 8.5F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(200, 200, 230),
                 Location = new Point(14, 162),
@@ -1504,7 +1504,7 @@ namespace MediaPauseAlt
 
             btnBrowseApp = new Button()
             {
-                Text = "📁 Durchsuchen",
+                Text = "📁 Browse...",
                 Location = new Point(390, 4),
                 Size = new Size(110, 26),
                 FlatStyle = FlatStyle.Flat,
@@ -1519,7 +1519,7 @@ namespace MediaPauseAlt
             pnlProfile.Controls.Add(pnlAppPicker);
 
             // Suppress Click Checkbox
-            chkSuppress = CreateStyledCheckBox("Original-Mausklick vollständig unterdrücken (Blockiert Standard-Vor/Zurück/Klick)", 16, 256, true);
+            chkSuppress = CreateStyledCheckBox("Suppress original mouse click (Blocks default browser back/forward/click)", 16, 256, true);
             chkSuppress.CheckedChanged += (s, e) => {
                 if (isUpdatingUi) return;
                 SaveCurrentUiToWorkingProfile();
@@ -1532,8 +1532,8 @@ namespace MediaPauseAlt
 
             // 4. Global Options Card
             Panel pnlGlobal = CreateCardPanel(14, currentY, 532, 54, Color.FromArgb(33, 33, 50));
-            chkAutostart = CreateStyledCheckBox("Mit Windows starten (Autostart)", 16, 6, workingSettings.Autostart);
-            chkOsd = CreateStyledCheckBox("Visuelles OSD-Overlay (Toast) beim Auslösen einblenden", 16, 28, workingSettings.ShowOsd);
+            chkAutostart = CreateStyledCheckBox("Start with Windows (Autostart)", 16, 6, workingSettings.Autostart);
+            chkOsd = CreateStyledCheckBox("Show visual floating Toast HUD (OSD) on trigger", 16, 28, workingSettings.ShowOsd);
             chkAutostart.CheckedChanged += (s, e) => workingSettings.Autostart = chkAutostart.Checked;
             chkOsd.CheckedChanged += (s, e) => workingSettings.ShowOsd = chkOsd.Checked;
 
@@ -1547,7 +1547,7 @@ namespace MediaPauseAlt
             Panel pnlLog = CreateCardPanel(14, currentY, 532, 106, Color.FromArgb(20, 20, 30));
             Label lblLogTitle = new Label()
             {
-                Text = "📋 Live-Diagnose (Erkannte Tasten & Aktionen in Echtzeit):",
+                Text = "📋 Live Diagnostics (Real-time key & action detection):",
                 Font = new Font("Segoe UI", 8F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(147, 197, 253),
                 Location = new Point(8, 4),
@@ -1557,7 +1557,7 @@ namespace MediaPauseAlt
 
             Button btnClearLog = new Button()
             {
-                Text = "Log leeren",
+                Text = "Clear Log",
                 Location = new Point(440, 2),
                 Size = new Size(80, 20),
                 FlatStyle = FlatStyle.Flat,
@@ -1590,7 +1590,7 @@ namespace MediaPauseAlt
             // 6. Bottom Buttons
             btnSave = new Button()
             {
-                Text = "💾 Alle Hotkeys speichern & anwenden",
+                Text = "💾 Save & Apply All Hotkeys",
                 Location = new Point(14, currentY),
                 Size = new Size(400, 42),
                 FlatStyle = FlatStyle.Flat,
@@ -1605,7 +1605,7 @@ namespace MediaPauseAlt
 
             Button btnCloseBottom = new Button()
             {
-                Text = "Schließen",
+                Text = "Close",
                 Location = new Point(424, currentY),
                 Size = new Size(122, 42),
                 FlatStyle = FlatStyle.Flat,
@@ -1622,7 +1622,7 @@ namespace MediaPauseAlt
             saveFeedbackTimer.Interval = 2000;
             saveFeedbackTimer.Tick += (s, e) => {
                 saveFeedbackTimer.Stop();
-                btnSave.Text = "💾 Alle Hotkeys speichern & anwenden";
+                btnSave.Text = "💾 Save & Apply All Hotkeys";
                 btnSave.BackColor = Color.FromArgb(59, 130, 246);
             };
         }
@@ -1709,7 +1709,7 @@ namespace MediaPauseAlt
                 if (ki != null)
                 {
                     p.CustomKeyVk = ki.VkCode;
-                    p.CustomKeyName = (ki.VkCode > 0) ? ki.Name.Replace("Taste ", "").Replace("'", "") : "Keine";
+                    p.CustomKeyName = (ki.VkCode > 0) ? ki.Name.Replace("Key '", "").Replace("'", "").Replace("Taste '", "") : "None";
                 }
 
                 ActionItem ai = cmbAction.SelectedItem as ActionItem;
@@ -1730,7 +1730,7 @@ namespace MediaPauseAlt
                 ButtonProfile p = workingSettings.Profiles[currentSelectedButtonId];
                 if (!p.Enabled)
                 {
-                    lblPreviewBadge.Text = "[" + p.GetButtonDisplayName() + "]: ❌ Deaktiviert (Führt normalen Mausklick aus)";
+                    lblPreviewBadge.Text = "[" + p.GetButtonDisplayName() + "]: ❌ Disabled (Standard Click)";
                     lblPreviewBadge.ForeColor = Color.FromArgb(156, 163, 175);
                 }
                 else
@@ -1759,7 +1759,7 @@ namespace MediaPauseAlt
 
             if (activeLines.Count == 0)
             {
-                lblOverviewSummary.Text = "ℹ️ Noch keine Maustasten belegt. Wähle oben eine Maustaste aus und aktiviere sie.";
+                lblOverviewSummary.Text = "ℹ️ No mouse hotkeys active yet. Select a mouse button above and enable it.";
                 lblOverviewSummary.ForeColor = Color.FromArgb(156, 163, 175);
             }
             else
@@ -1780,8 +1780,8 @@ namespace MediaPauseAlt
         {
             using (OpenFileDialog ofd = new OpenFileDialog())
             {
-                ofd.Filter = "Ausführbare Dateien (*.exe;*.bat;*.cmd;*.lnk)|*.exe;*.bat;*.cmd;*.lnk|Alle Dateien (*.*)|*.*";
-                ofd.Title = "Anwendung auswählen";
+                ofd.Filter = "Executable Files (*.exe;*.bat;*.cmd;*.lnk)|*.exe;*.bat;*.cmd;*.lnk|All Files (*.*)|*.*";
+                ofd.Title = "Select Application";
                 if (ofd.ShowDialog() == DialogResult.OK)
                 {
                     txtAppPath.Text = ofd.FileName;
@@ -1792,18 +1792,18 @@ namespace MediaPauseAlt
 
         private void PopulateKeyboardKeys(ComboBox cmb)
         {
-            cmb.Items.Add(new KeyItem(0, "-- Keine (Nur Standard-Modifikatoren) --"));
+            cmb.Items.Add(new KeyItem(0, "-- None (Modifiers Only) --"));
 
             // Letters A-Z
             for (char c = 'A'; c <= 'Z'; c++)
             {
-                cmb.Items.Add(new KeyItem((int)c, "Taste '" + c + "'"));
+                cmb.Items.Add(new KeyItem((int)c, "Key '" + c + "'"));
             }
 
             // Numbers 0-9
             for (char c = '0'; c <= '9'; c++)
             {
-                cmb.Items.Add(new KeyItem((int)c, "Taste '" + c + "' (Ziffernreihe)"));
+                cmb.Items.Add(new KeyItem((int)c, "Key '" + c + "' (Number Row)"));
             }
 
             // Function Keys F1-F12
@@ -1813,37 +1813,37 @@ namespace MediaPauseAlt
             }
 
             // Special & Navigation Keys
-            cmb.Items.Add(new KeyItem(0x20, "Leertaste (Space)"));
-            cmb.Items.Add(new KeyItem(0x0D, "Eingabetaste (Enter)"));
-            cmb.Items.Add(new KeyItem(0x09, "Tabulator (Tab)"));
+            cmb.Items.Add(new KeyItem(0x20, "Space Bar (Space)"));
+            cmb.Items.Add(new KeyItem(0x0D, "Enter (Return)"));
+            cmb.Items.Add(new KeyItem(0x09, "Tab"));
             cmb.Items.Add(new KeyItem(0x1B, "Escape (Esc)"));
-            cmb.Items.Add(new KeyItem(0x08, "Rücktaste (Backspace)"));
-            cmb.Items.Add(new KeyItem(0x2E, "Entfernen (Entf / Delete)"));
-            cmb.Items.Add(new KeyItem(0x2D, "Einfügen (Einfg / Insert)"));
-            cmb.Items.Add(new KeyItem(0x24, "Pos 1 (Home)"));
-            cmb.Items.Add(new KeyItem(0x23, "Ende (End)"));
-            cmb.Items.Add(new KeyItem(0x21, "Bild Auf (Page Up)"));
-            cmb.Items.Add(new KeyItem(0x22, "Bild Ab (Page Down)"));
-            cmb.Items.Add(new KeyItem(0x26, "Pfeiltaste Oben (Up)"));
-            cmb.Items.Add(new KeyItem(0x28, "Pfeiltaste Unten (Down)"));
-            cmb.Items.Add(new KeyItem(0x25, "Pfeiltaste Links (Left)"));
-            cmb.Items.Add(new KeyItem(0x27, "Pfeiltaste Rechts (Right)"));
-            cmb.Items.Add(new KeyItem(0x2C, "Drucken (PrintScreen)"));
-            cmb.Items.Add(new KeyItem(0x14, "Feststelltaste (Caps Lock)"));
-            cmb.Items.Add(new KeyItem(0x90, "Nummern-Taste (NumLock)"));
-            cmb.Items.Add(new KeyItem(0x91, "Rollen (Scroll Lock)"));
+            cmb.Items.Add(new KeyItem(0x08, "Backspace"));
+            cmb.Items.Add(new KeyItem(0x2E, "Delete (Del)"));
+            cmb.Items.Add(new KeyItem(0x2D, "Insert (Ins)"));
+            cmb.Items.Add(new KeyItem(0x24, "Home"));
+            cmb.Items.Add(new KeyItem(0x23, "End"));
+            cmb.Items.Add(new KeyItem(0x21, "Page Up"));
+            cmb.Items.Add(new KeyItem(0x22, "Page Down"));
+            cmb.Items.Add(new KeyItem(0x26, "Arrow Up"));
+            cmb.Items.Add(new KeyItem(0x28, "Arrow Down"));
+            cmb.Items.Add(new KeyItem(0x25, "Arrow Left"));
+            cmb.Items.Add(new KeyItem(0x27, "Arrow Right"));
+            cmb.Items.Add(new KeyItem(0x2C, "Print Screen"));
+            cmb.Items.Add(new KeyItem(0x14, "Caps Lock"));
+            cmb.Items.Add(new KeyItem(0x90, "Num Lock"));
+            cmb.Items.Add(new KeyItem(0x91, "Scroll Lock"));
             cmb.Items.Add(new KeyItem(0x13, "Pause"));
 
             // Numpad
             for (int i = 0; i <= 9; i++)
             {
-                cmb.Items.Add(new KeyItem(0x60 + i, "Nummernblock " + i));
+                cmb.Items.Add(new KeyItem(0x60 + i, "Numpad " + i));
             }
-            cmb.Items.Add(new KeyItem(0x6A, "Nummernblock *"));
-            cmb.Items.Add(new KeyItem(0x6B, "Nummernblock +"));
-            cmb.Items.Add(new KeyItem(0x6D, "Nummernblock -"));
-            cmb.Items.Add(new KeyItem(0x6E, "Nummernblock ,"));
-            cmb.Items.Add(new KeyItem(0x6F, "Nummernblock /"));
+            cmb.Items.Add(new KeyItem(0x6A, "Numpad *"));
+            cmb.Items.Add(new KeyItem(0x6B, "Numpad +"));
+            cmb.Items.Add(new KeyItem(0x6D, "Numpad -"));
+            cmb.Items.Add(new KeyItem(0x6E, "Numpad ."));
+            cmb.Items.Add(new KeyItem(0x6F, "Numpad /"));
 
             // German OEM keys
             cmb.Items.Add(new KeyItem(0xDE, "Ä"));
@@ -1861,51 +1861,51 @@ namespace MediaPauseAlt
 
         private void PopulateActions(ComboBox cmb)
         {
-            // Medien (aus Screenshot 2)
-            cmb.Items.Add(new ActionItem("PlayPause", "🎵 Wiedergabe / Pause"));
-            cmb.Items.Add(new ActionItem("Stop", "⏹ Stopp"));
-            cmb.Items.Add(new ActionItem("NextTrack", "⏭ Nächster Titel"));
-            cmb.Items.Add(new ActionItem("PrevTrack", "⏮ Vorheriger Titel"));
-            cmb.Items.Add(new ActionItem("VolUp", "🔊 Lautstärke höher"));
-            cmb.Items.Add(new ActionItem("VolDown", "🔉 Lautstärke niedriger"));
-            cmb.Items.Add(new ActionItem("Mute", "🔇 Lautstärke stumm schalten"));
+            // Media Control
+            cmb.Items.Add(new ActionItem("PlayPause", "🎵 Play / Pause"));
+            cmb.Items.Add(new ActionItem("Stop", "⏹ Stop"));
+            cmb.Items.Add(new ActionItem("NextTrack", "⏭ Next Track"));
+            cmb.Items.Add(new ActionItem("PrevTrack", "⏮ Previous Track"));
+            cmb.Items.Add(new ActionItem("VolUp", "🔊 Volume Up"));
+            cmb.Items.Add(new ActionItem("VolDown", "🔉 Volume Down"));
+            cmb.Items.Add(new ActionItem("Mute", "🔇 Mute Volume"));
 
-            // Maus-Aktionen (aus Screenshot 1)
-            cmb.Items.Add(new ActionItem("DoubleClick", "🖱️ Doppelklick"));
-            cmb.Items.Add(new ActionItem("MiddleClick", "🖱️ Mittelklick"));
-            cmb.Items.Add(new ActionItem("RightClick", "🖱️ Sekundäre Klickfunktion (Rechtsklick)"));
-            cmb.Items.Add(new ActionItem("ScrollUp", "🔼 Nach oben scrollen"));
-            cmb.Items.Add(new ActionItem("ScrollDown", "🔽 Nach unten scrollen"));
-            cmb.Items.Add(new ActionItem("ScrollLeft", "◀️ Nach links scrollen"));
-            cmb.Items.Add(new ActionItem("ScrollRight", "▶️ Nach rechts scrollen"));
-            cmb.Items.Add(new ActionItem("BrowserBack", "🔙 Hinten / Zurück (Browser)"));
-            cmb.Items.Add(new ActionItem("BrowserForward", "🔜 Vor / Vorwärts (Browser)"));
+            // Mouse Actions
+            cmb.Items.Add(new ActionItem("DoubleClick", "🖱️ Double Click"));
+            cmb.Items.Add(new ActionItem("MiddleClick", "🖱️ Middle Click"));
+            cmb.Items.Add(new ActionItem("RightClick", "🖱️ Right Click (Secondary)"));
+            cmb.Items.Add(new ActionItem("ScrollUp", "🔼 Scroll Up"));
+            cmb.Items.Add(new ActionItem("ScrollDown", "🔽 Scroll Down"));
+            cmb.Items.Add(new ActionItem("ScrollLeft", "◀️ Scroll Left"));
+            cmb.Items.Add(new ActionItem("ScrollRight", "▶️ Scroll Right"));
+            cmb.Items.Add(new ActionItem("BrowserBack", "🔙 Browser Back"));
+            cmb.Items.Add(new ActionItem("BrowserForward", "🔜 Browser Forward"));
 
-            // Bearbeitung (aus Screenshot 3)
-            cmb.Items.Add(new ActionItem("Copy", "📋 Kopieren (Strg + C)"));
-            cmb.Items.Add(new ActionItem("Cut", "✂️ Ausschneiden (Strg + X)"));
-            cmb.Items.Add(new ActionItem("Paste", "📥 Einfügen (Strg + V)"));
-            cmb.Items.Add(new ActionItem("Undo", "↩️ Rückgängig (Strg + Z)"));
-            cmb.Items.Add(new ActionItem("Redo", "↪️ Wiederholen (Strg + Y)"));
-            cmb.Items.Add(new ActionItem("SelectAll", "🔤 Alles auswählen (Strg + A)"));
-            cmb.Items.Add(new ActionItem("Find", "🔍 Suchen (Strg + F)"));
-            cmb.Items.Add(new ActionItem("Save", "💾 Speichern (Strg + S)"));
+            // Editing & Clipboard
+            cmb.Items.Add(new ActionItem("Copy", "📋 Copy (Ctrl + C)"));
+            cmb.Items.Add(new ActionItem("Cut", "✂️ Cut (Ctrl + X)"));
+            cmb.Items.Add(new ActionItem("Paste", "📥 Paste (Ctrl + V)"));
+            cmb.Items.Add(new ActionItem("Undo", "↩️ Undo (Ctrl + Z)"));
+            cmb.Items.Add(new ActionItem("Redo", "↪️ Redo (Ctrl + Y)"));
+            cmb.Items.Add(new ActionItem("SelectAll", "🔤 Select All (Ctrl + A)"));
+            cmb.Items.Add(new ActionItem("Find", "🔍 Find (Ctrl + F)"));
+            cmb.Items.Add(new ActionItem("Save", "💾 Save File (Ctrl + S)"));
 
-            // Windows & Navigation
-            cmb.Items.Add(new ActionItem("Screenshot", "📸 Screenshot (Snipping Tool)"));
-            cmb.Items.Add(new ActionItem("Desktop", "🪟 Desktop anzeigen (Win + D)"));
-            cmb.Items.Add(new ActionItem("TaskView", "📑 Task-Ansicht (Win + Tab)"));
-            cmb.Items.Add(new ActionItem("AltTab", "🔄 Fenster wechseln (Alt + Tab)"));
-            cmb.Items.Add(new ActionItem("CloseTab", "❌ Tab schließen (Strg + W)"));
-            cmb.Items.Add(new ActionItem("CloseWindow", "🛑 Fenster schließen (Alt + F4)"));
-            cmb.Items.Add(new ActionItem("NewTab", "➕ Neuer Tab (Strg + T)"));
-            cmb.Items.Add(new ActionItem("Refresh", "🔄 Seite neu laden (F5)"));
-            cmb.Items.Add(new ActionItem("LockPC", "🔒 PC sperren (Win + L)"));
-            cmb.Items.Add(new ActionItem("Explorer", "📁 Windows Explorer öffnen"));
-            cmb.Items.Add(new ActionItem("Settings", "⚙️ Windows Einstellungen"));
+            // Windows & System
+            cmb.Items.Add(new ActionItem("Screenshot", "📸 Take Screenshot (Snipping Tool)"));
+            cmb.Items.Add(new ActionItem("Desktop", "🪟 Show Desktop (Win + D)"));
+            cmb.Items.Add(new ActionItem("TaskView", "📑 Task View (Win + Tab)"));
+            cmb.Items.Add(new ActionItem("AltTab", "🔄 Switch Window (Alt + Tab)"));
+            cmb.Items.Add(new ActionItem("CloseTab", "❌ Close Tab (Ctrl + W)"));
+            cmb.Items.Add(new ActionItem("CloseWindow", "🛑 Close Window (Alt + F4)"));
+            cmb.Items.Add(new ActionItem("NewTab", "➕ New Tab (Ctrl + T)"));
+            cmb.Items.Add(new ActionItem("Refresh", "🔄 Refresh Page (F5)"));
+            cmb.Items.Add(new ActionItem("LockPC", "🔒 Lock PC (Win + L)"));
+            cmb.Items.Add(new ActionItem("Explorer", "📁 Open File Explorer"));
+            cmb.Items.Add(new ActionItem("Settings", "⚙️ Open Windows Settings"));
 
-            // Start-App (aus Screenshot 1)
-            cmb.Items.Add(new ActionItem("StartApp", "🚀 Start-App (Eigene Anwendung starten)"));
+            // Custom App Launcher
+            cmb.Items.Add(new ActionItem("StartApp", "🚀 Launch Custom Application"));
         }
 
         private Panel CreateCardPanel(int x, int y, int width, int height, Color bg)
@@ -1948,13 +1948,13 @@ namespace MediaPauseAlt
             onSaveCallback(workingSettings.Clone());
 
             // Visual feedback on save button
-            btnSave.Text = "✅ Alle Hotkeys erfolgreich gespeichert!";
+            btnSave.Text = "✅ All Hotkeys Successfully Saved!";
             btnSave.BackColor = Color.FromArgb(16, 185, 129);
             saveFeedbackTimer.Stop();
             saveFeedbackTimer.Start();
 
             UpdateOverviewSummary();
-            OsdManager.ShowOsd("✅ " + workingSettings.GetActiveProfilesCount() + " Hotkeys aktiv");
+            OsdManager.ShowOsd("✅ " + workingSettings.GetActiveProfilesCount() + " Hotkeys Active");
         }
 
         protected override void OnFormClosing(FormClosingEventArgs e)
