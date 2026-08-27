@@ -9,25 +9,26 @@
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Native%20Win32)-10B981?style=for-the-badge)]()
 [![Memory Footprint](https://img.shields.io/badge/RAM-%3C%2015MB-blueviolet?style=for-the-badge)]()
 
-**Ditch the heavy, bloated proprietary mouse software.**  
-A standalone, ultra-low-latency Windows utility that lets you bind **any keyboard combination** with **any mouse button** to trigger over 30+ productivity, media, clipboard, navigation, and system actions.
+**A standalone, ultra-low-latency Windows utility that lets you bind any keyboard combination with any mouse button to trigger 30+ productivity, media, clipboard, navigation, and system actions.**
 
-[Quick Start](#-quick-start) • [Features](#-key-features) • [Supported Actions](#-supported-actions) • [Tutorial](#-step-by-step-tutorial) • [Why This Tool?](#-why-choose-mouse-hotkey-manager) • [Architecture](#-how-it-works-under-the-hood)
+<br>
+
+<img src="assets/overlay_main.png" alt="Mouse Hotkey Manager Overlay Interface" width="480" />
+
+<br><br>
+
+<p align="center">
+  <b>✨ Floating Visual Toast HUD (OSD) on trigger & save:</b><br><br>
+  <img src="assets/osd_play_pause.png" alt="OSD Play / Pause Trigger HUD" height="42" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="assets/osd_saved.png" alt="OSD Hotkeys Active Notification" height="42" />
+</p>
+
+<br>
+
+[Quick Start](#-quick-start) • [Features](#-key-features) • [Supported Actions](#-supported-actions) • [Tutorial](#-step-by-step-tutorial) • [Architecture](#-how-it-works-under-the-hood)
 
 </div>
-
----
-
-## ⚡ Why Choose Mouse-hotkey-manager?
-
-| Feature | ❌ Heavy OEM Software (G HUB / Synapse / iCUE) | ✅ Mouse-hotkey-manager |
-| :--- | :---: | :---: |
-| **RAM Consumption** | ~300 MB – 800 MB | **< 15 MB** |
-| **Background Processes** | 5 – 12 telemetry & update services | **1 Single Lightweight Thread** |
-| **Account / Login Required** | Yes (Cloud requirement) | **No (100% Offline & Private)** |
-| **Any Keyboard Key Modifier** | Often limited to Ctrl/Alt/Shift | **Entire keyboard supported (A-Z, 0-9, F1-F12, Space, etc.)** |
-| **Two-Phase Click Suppression** | Often leaks browser back/forward | **100% Block on both DOWN & UP events** |
-| **Installation** | ~500 MB installer | **Single 50KB executable (Zero Dependencies)** |
 
 ---
 

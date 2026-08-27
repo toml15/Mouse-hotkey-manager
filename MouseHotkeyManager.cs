@@ -1256,6 +1256,7 @@ namespace MouseHotkeyManager
             Label lblTitle = new Label()
             {
                 Text = "Hotkey & Mouse Action Manager",
+                UseMnemonic = false,
                 Font = new Font("Segoe UI", 10.5F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(147, 197, 253),
                 Location = new Point(14, 12),
@@ -1376,6 +1377,7 @@ namespace MouseHotkeyManager
             lblPreviewBadge = new Label()
             {
                 Text = "[ Mouse Button 4 ]: [ ALT ] + [ Mouse Button 4 ] ➔ ⏯ Play / Pause",
+                UseMnemonic = false,
                 Font = new Font("Segoe UI", 10F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(147, 197, 253),
                 Location = new Point(14, 34),
@@ -1548,6 +1550,7 @@ namespace MouseHotkeyManager
             Label lblLogTitle = new Label()
             {
                 Text = "📋 Live Diagnostics (Real-time key & action detection):",
+                UseMnemonic = false,
                 Font = new Font("Segoe UI", 8F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(147, 197, 253),
                 Location = new Point(8, 4),
@@ -1591,6 +1594,7 @@ namespace MouseHotkeyManager
             btnSave = new Button()
             {
                 Text = "💾 Save & Apply All Hotkeys",
+                UseMnemonic = false,
                 Location = new Point(14, currentY),
                 Size = new Size(400, 42),
                 FlatStyle = FlatStyle.Flat,
