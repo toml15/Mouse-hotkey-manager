@@ -102,11 +102,11 @@ Over 30+ native actions ready out-of-the-box:
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\install.ps1
    ```
-3. The executable installs cleanly to `%APPDATA%\MediaPauseAlt\`, registers Windows Autostart, and immediately launches the configuration overlay.
+3. The executable installs cleanly to `%APPDATA%\MouseHotkeyManager\`, registers Windows Autostart, and immediately launches the configuration overlay.
 
 ### Option 2: Standalone Portable Run
 
-Double-click `MediaPauseAlt.exe` to run portably with zero installation.
+Double-click `MouseHotkeyManager.exe` to run portably with zero installation.
 
 ---
 
@@ -165,17 +165,17 @@ flowchart TD
 No Visual Studio installation required! You can compile directly using the built-in Microsoft .NET Framework C# compiler:
 
 ```powershell
-C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /target:winexe /r:System.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /out:MediaPauseAlt.exe MediaPauseAlt.cs
+C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /target:winexe /r:System.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /out:MouseHotkeyManager.exe MouseHotkeyManager.cs
 ```
 
 ---
 
 ## 📁 File Locations
 
-- **Executable:** `%APPDATA%\MediaPauseAlt\MediaPauseAlt.exe`
-- **Configuration INI:** `%APPDATA%\MediaPauseAlt\settings.ini`
-- **Real-Time Actions Log:** `%APPDATA%\MediaPauseAlt\actions.log`
-- **Autostart Registry Key:** `HKCU\Software\Microsoft\Windows\CurrentVersion\Run\MediaPauseAlt`
+- **Executable:** `%APPDATA%\MouseHotkeyManager\MouseHotkeyManager.exe`
+- **Configuration INI:** `%APPDATA%\MouseHotkeyManager\settings.ini`
+- **Real-Time Actions Log:** `%APPDATA%\MouseHotkeyManager\actions.log`
+- **Autostart Registry Key:** `HKCU\Software\Microsoft\Windows\CurrentVersion\Run\MouseHotkeyManager`
 
 ---
 

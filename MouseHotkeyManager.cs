@@ -9,7 +9,7 @@ using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-namespace MediaPauseAlt
+namespace MouseHotkeyManager
 {
     static class Program
     {
@@ -21,7 +21,7 @@ namespace MediaPauseAlt
             try
             {
                 bool createdNew;
-                mutex = new Mutex(true, "MediaPauseAlt_SingleInstance_Mutex_9988", out createdNew);
+                mutex = new Mutex(true, "MouseHotkeyManager_SingleInstance_Mutex_9988", out createdNew);
                 if (!createdNew)
                 {
                     MessageBox.Show("Hotkey & Mouse Manager is already running in the System Tray!\nRight-click the icon near the clock to open settings.", 
@@ -39,7 +39,7 @@ namespace MediaPauseAlt
             {
                 try
                 {
-                    string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "MediaPauseAlt");
+                    string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "MouseHotkeyManager");
                     if (!Directory.Exists(dir)) Directory.CreateDirectory(dir);
                     File.WriteAllText(Path.Combine(dir, "debug.log"), ex.ToString());
                 }
@@ -60,7 +60,7 @@ namespace MediaPauseAlt
             get
             {
                 string appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-                string dir = Path.Combine(appData, "MediaPauseAlt");
+                string dir = Path.Combine(appData, "MouseHotkeyManager");
                 if (!Directory.Exists(dir)) Directory.CreateDirectory(dir);
                 return Path.Combine(dir, "actions.log");
             }
@@ -294,7 +294,7 @@ namespace MediaPauseAlt
             get
             {
                 string appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-                string dir = Path.Combine(appData, "MediaPauseAlt");
+                string dir = Path.Combine(appData, "MouseHotkeyManager");
                 if (!Directory.Exists(dir)) Directory.CreateDirectory(dir);
                 return Path.Combine(dir, "settings.ini");
             }
@@ -789,7 +789,7 @@ namespace MediaPauseAlt
             {
                 using (RegistryKey key = Registry.CurrentUser.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Run", false))
                 {
-                    return key != null && key.GetValue("MediaPauseAlt") != null;
+                    return key != null && key.GetValue("MouseHotkeyManager") != null;
                 }
             }
             catch
@@ -807,11 +807,11 @@ namespace MediaPauseAlt
                     if (enable)
                     {
                         string exePath = Application.ExecutablePath;
-                        key.SetValue("MediaPauseAlt", "\"" + exePath + "\"");
+                        key.SetValue("MouseHotkeyManager", "\"" + exePath + "\"");
                     }
                     else
                     {
-                        key.DeleteValue("MediaPauseAlt", false);
+                        key.DeleteValue("MouseHotkeyManager", false);
                     }
                 }
             }
